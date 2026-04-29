@@ -1,0 +1,960 @@
+/* ============================================================
+   embed.css — soft-UI скин для BumpMesh, встроенного инлайном в 3D.Tools.
+   Все правила скоупнуты под `.bumpmesh-host`, поэтому не текут на остальные
+   страницы сайта. Цветовые переменные и тени берём из /src/index.css сайта
+   (они объявлены на :root / .dark и наследуются в .bumpmesh-host).
+   ============================================================ */
+
+/* ── 1. Маппим внутренние переменные BumpMesh на палитру сайта ─────── */
+/* Хардкодим hex чтобы избежать циклов в var(); значения совпадают с
+   /src/index.css. site --shadow-* наследуются в .bumpmesh-host через :root/.dark. */
+.bumpmesh-host[data-theme="light"] {
+  --bg:           transparent;
+  --surface:      #e6e8f0;
+  --surface2:     #e6e8f0;
+  --border:       rgba(163, 177, 198, 0.30);
+  --accent:       #4f6fed;
+  --accent-hover: #6586ff;
+  --text:         #212534;
+  --text-muted:   #747c8d;
+  --radius:       16px;
+  --header-h:     auto;
+}
+.bumpmesh-host[data-theme="dark"] {
+  --bg:           transparent;
+  --surface:      #2a2f3c;
+  --surface2:     #2a2f3c;
+  --border:       rgba(82, 90, 110, 0.30);
+  --accent:       #829eff;
+  --accent-hover: #a5b8ff;
+  --text:         #e8ecf6;
+  --text-muted:   #969eb2;
+}
+
+/* ── 2. Общая обёртка ──────────────────────────────────────────────── */
+.bumpmesh-host {
+  display: block;
+  height: min(840px, calc(100vh - 220px));
+  min-height: 640px;
+  width: 100%;
+  background: transparent !important;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  font-family:
+    "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif !important;
+  color: var(--text);
+}
+
+/* ── 3. Скрытое из чужого UI ──────────────────────────────────────── */
+.bumpmesh-host #store-cta-wrapper,
+.bumpmesh-host #sponsor-overlay,
+.bumpmesh-host #welcome-overlay,
+.bumpmesh-host #welcome-link,
+.bumpmesh-host .welcome-modal,
+.bumpmesh-host .welcome-overlay,
+.bumpmesh-host > header .logo,
+.bumpmesh-host > header .lang-seg,
+.bumpmesh-host > header .theme-toggle,
+.bumpmesh-host > header .github-link {
+  display: none !important;
+}
+
+/* ── 4. Header — компактная панель Undo / Redo / Reset / Save / Load ── */
+.bumpmesh-host > header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  padding: 10px 14px 6px !important;
+  background: transparent !important;
+  border-bottom: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  gap: 8px;
+}
+.bumpmesh-host > header .header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-left: auto !important;
+}
+.bumpmesh-host > header .project-io {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+.bumpmesh-host > header .project-io-gap {
+  width: 6px !important;
+  display: inline-block !important;
+}
+
+/* ── 5. Layout: main / aside / viewport ───────────────────────────── */
+.bumpmesh-host > main {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  height: calc(100% - 50px) !important;   /* минус хедер */
+  min-height: 600px !important;
+  background: transparent !important;
+}
+.bumpmesh-host > main > aside {
+  height: 100% !important;
+  overflow-y: auto !important;
+  background: var(--surface) !important;
+  border-left: 0 !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  padding: 14px 14px !important;
+}
+.bumpmesh-host[data-theme="dark"] > main > aside {
+  background: var(--surface) !important;
+}
+.bumpmesh-host #viewport-section {
+  height: 100% !important;
+  min-width: 0 !important;
+  flex: 1 1 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+.bumpmesh-host .drop-zone {
+  flex: 1 1 0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+.bumpmesh-host .bottom-bar,
+.bumpmesh-host #bottom-bar {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-top: 0 !important;
+  padding: 8px 14px !important;
+  color: var(--text-muted) !important;
+  display: flex !important;
+  gap: 14px !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  font-size: 11px !important;
+}
+
+/* ── 6. Заголовки секций (uppercase soft-UI стиль) ─────────────────── */
+.bumpmesh-host aside h2,
+.bumpmesh-host aside h3 {
+  font-weight: 800 !important;
+  letter-spacing: 0.04em !important;
+  color: var(--text) !important;
+  font-size: 11px !important;
+  text-transform: uppercase;
+  margin: 14px 0 8px !important;
+}
+.bumpmesh-host aside h3 {
+  color: var(--text-muted) !important;
+  font-size: 10px !important;
+  margin: 10px 0 6px !important;
+}
+.bumpmesh-host aside > section {
+  background: var(--surface) !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  padding: 10px 14px 12px !important;
+  margin-bottom: 12px !important;
+  box-shadow: var(--shadow-soft-inset) !important;
+}
+.bumpmesh-host[data-theme="dark"] aside > section {
+  background: var(--surface) !important;
+}
+
+/* ── 7. Кнопки — soft-UI .btn (выпуклые, давятся при click) ──────── */
+.bumpmesh-host button,
+.bumpmesh-host .upload-btn,
+.bumpmesh-host label.upload-btn,
+.bumpmesh-host label[for="stl-file-input"],
+.bumpmesh-host label[for="import-project-input"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border: 0 !important;
+  border-radius: 14px !important;
+  padding: 8px 14px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  cursor: pointer !important;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.1s ease,
+    color 0.15s ease !important;
+  text-transform: none !important;
+  outline: none !important;
+}
+.bumpmesh-host[data-theme="dark"] button,
+.bumpmesh-host[data-theme="dark"] .upload-btn {
+  background: var(--surface) !important;
+}
+.bumpmesh-host button:hover,
+.bumpmesh-host .upload-btn:hover {
+  color: var(--accent) !important;
+}
+/* Зажатие — вдавливаем кнопку */
+.bumpmesh-host button:active,
+.bumpmesh-host button.active,
+.bumpmesh-host .upload-btn:active {
+  box-shadow: var(--shadow-soft-pressed) !important;
+  transform: translateY(1px) !important;
+  color: var(--accent) !important;
+  outline: none !important;
+}
+.bumpmesh-host button:focus,
+.bumpmesh-host button:focus-visible {
+  outline: none !important;
+}
+.bumpmesh-host button:disabled,
+.bumpmesh-host button[disabled] {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+.bumpmesh-host button:disabled:active {
+  box-shadow: var(--shadow-soft-sm) !important;
+  transform: none !important;
+}
+
+/* Header-овские иконочные кнопки — компактнее */
+.bumpmesh-host .icon-btn {
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  border-radius: 12px !important;
+  font-size: 0 !important;
+}
+.bumpmesh-host .icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Reset-кнопка — делаем широкой с видимым текстом «Сброс», чтобы не
+   терялась среди иконок. Текст добавляется через ::after + data-label
+   из JS в TexturizerPage. */
+.bumpmesh-host #reset-settings-btn {
+  width: auto !important;
+  padding: 0 14px 0 12px !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.bumpmesh-host #reset-settings-btn::after {
+  content: attr(data-label);
+  font-size: 13px;
+  font-weight: 700;
+  color: inherit;
+  letter-spacing: 0.01em;
+}
+.bumpmesh-host #reset-settings-btn:hover {
+  color: var(--accent-hover) !important;
+}
+
+/* Primary-кнопки экспорта — акцентный фон */
+.bumpmesh-host #export-stl-btn,
+.bumpmesh-host #export-3mf-btn,
+.bumpmesh-host .export-btn,
+.bumpmesh-host #export-go-btn {
+  background: var(--accent) !important;
+  color: #fff !important;
+  font-weight: 800 !important;
+  padding: 10px 16px !important;
+  box-shadow:
+    6px 6px 14px rgba(79, 111, 237, 0.35),
+    -4px -4px 10px rgba(255, 255, 255, 0.6) !important;
+}
+.bumpmesh-host[data-theme="dark"] #export-stl-btn,
+.bumpmesh-host[data-theme="dark"] #export-3mf-btn,
+.bumpmesh-host[data-theme="dark"] #export-go-btn,
+.bumpmesh-host[data-theme="dark"] .export-btn {
+  box-shadow:
+    6px 6px 14px rgba(10, 12, 18, 0.55),
+    -4px -4px 10px rgba(64, 70, 86, 0.30) !important;
+}
+.bumpmesh-host #export-stl-btn:hover,
+.bumpmesh-host #export-3mf-btn:hover,
+.bumpmesh-host #export-go-btn:hover,
+.bumpmesh-host .export-btn:hover {
+  color: #fff !important;
+  filter: brightness(1.10);
+}
+.bumpmesh-host #export-stl-btn:active,
+.bumpmesh-host #export-3mf-btn:active,
+.bumpmesh-host #export-go-btn:active,
+.bumpmesh-host .export-btn:active {
+  filter: brightness(0.95);
+  transform: translateY(1px) !important;
+  color: #fff !important;
+}
+
+/* ── 8. Текстуры — карточки swatch ─────────────────────────────────── */
+.bumpmesh-host .swatch,
+.bumpmesh-host .preset-swatch {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  border: 0 !important;
+  transition:
+    box-shadow 0.15s ease,
+    transform 0.1s ease !important;
+  cursor: pointer !important;
+  background: var(--surface) !important;
+}
+.bumpmesh-host[data-theme="dark"] .swatch,
+.bumpmesh-host[data-theme="dark"] .preset-swatch {
+  background: var(--surface) !important;
+}
+.bumpmesh-host .swatch:hover,
+.bumpmesh-host .preset-swatch:hover {
+  transform: translateY(-1px);
+}
+.bumpmesh-host .swatch.active,
+.bumpmesh-host .preset-swatch.active {
+  box-shadow: var(--shadow-soft-pressed) !important;
+  transform: translateY(1px);
+}
+.bumpmesh-host .swatch.active::after,
+.bumpmesh-host .preset-swatch.active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+.bumpmesh-host .swatch,
+.bumpmesh-host .preset-swatch {
+  position: relative;
+}
+.bumpmesh-host .swatch canvas,
+.bumpmesh-host .swatch img,
+.bumpmesh-host .preset-swatch canvas,
+.bumpmesh-host .preset-swatch img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 10px !important;
+}
+
+/* ── 9. Слайдеры — копия .soft-range ───────────────────────────────── */
+.bumpmesh-host input[type="range"],
+.bumpmesh-host .slider-row input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 100% !important;
+  height: 8px !important;
+  background: transparent !important;
+  outline: none !important;
+  cursor: pointer !important;
+  flex: 1 !important;
+}
+.bumpmesh-host input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft-inset);
+}
+.bumpmesh-host[data-theme="dark"] input[type="range"]::-webkit-slider-runnable-track {
+  background: var(--surface);
+}
+.bumpmesh-host input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft-inset);
+}
+.bumpmesh-host[data-theme="dark"] input[type="range"]::-moz-range-track {
+  background: var(--surface);
+}
+.bumpmesh-host input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-top: -5px !important;
+  border-radius: 9999px !important;
+  background: var(--accent) !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: transform 0.1s ease !important;
+}
+.bumpmesh-host input[type="range"]::-moz-range-thumb {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 9999px !important;
+  background: var(--accent) !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: transform 0.1s ease !important;
+}
+.bumpmesh-host input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.1) !important;
+}
+
+/* ── 10. Числовые/текстовые инпуты + select ─────────────────────────── */
+.bumpmesh-host input[type="number"],
+.bumpmesh-host input[type="text"],
+.bumpmesh-host input[type="search"],
+.bumpmesh-host select {
+  background: var(--surface) !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  color: var(--text) !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  padding: 6px 10px !important;
+  box-shadow: var(--shadow-soft-inset) !important;
+  outline: none !important;
+}
+.bumpmesh-host[data-theme="dark"] input[type="number"],
+.bumpmesh-host[data-theme="dark"] input[type="text"],
+.bumpmesh-host[data-theme="dark"] select {
+  background: var(--surface) !important;
+}
+.bumpmesh-host input[type="number"]:focus,
+.bumpmesh-host input[type="text"]:focus,
+.bumpmesh-host select:focus {
+  box-shadow: var(--shadow-soft-inset), 0 0 0 2px rgba(79, 111, 237, 0.20) !important;
+}
+
+/* Прячем нативный <select> — рядом с ним JS-кодом рендерим кастомный
+   soft-UI dropdown. Старый select остаётся в DOM для совместимости с
+   их кодом (они читают .value). */
+.bumpmesh-host select.bm-native-hidden {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ── 10b. Кастомный soft-UI dropdown ──────────────────────────────── */
+.bumpmesh-host .bm-dd {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 14px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 13px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft-sm);
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.12s ease, transform 0.08s ease;
+  font-family: inherit;
+}
+.bumpmesh-host .bm-dd:hover {
+  color: var(--accent);
+}
+.bumpmesh-host .bm-dd:active,
+.bumpmesh-host .bm-dd[aria-expanded="true"] {
+  box-shadow: var(--shadow-soft-pressed) !important;
+  transform: translateY(1px);
+}
+.bumpmesh-host .bm-dd-arrow {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+.bumpmesh-host .bm-dd[aria-expanded="true"] .bm-dd-arrow {
+  transform: rotate(180deg);
+}
+/* Меню живёт в body (чтобы не клипалось overflow:auto у aside),
+   поэтому эти селекторы НЕ должны быть скоупнуты под .bumpmesh-host */
+.bm-dd-menu {
+  position: fixed;
+  z-index: 99998;
+  min-width: 180px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #e6e8f0;
+  box-shadow:
+    10px 10px 24px rgba(163, 177, 198, 0.45),
+    -10px -10px 24px rgba(255, 255, 255, 0.95);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 60vh;
+  overflow-y: auto;
+  font-family:
+    "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+:root.dark .bm-dd-menu,
+html[data-theme="dark"] .bm-dd-menu {
+  background: #2a2f3c;
+  box-shadow:
+    10px 10px 24px rgba(10, 12, 18, 0.55),
+    -10px -10px 24px rgba(64, 70, 86, 0.30);
+}
+.bm-dd-menu.open {
+  display: flex;
+}
+.bm-dd-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #212534;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  transition: background 0.1s ease, color 0.1s ease;
+  font-family: inherit;
+}
+:root.dark .bm-dd-option,
+html[data-theme="dark"] .bm-dd-option {
+  color: #e8ecf6;
+}
+.bm-dd-option:hover {
+  color: #4f6fed;
+  background: rgba(79, 111, 237, 0.08);
+}
+:root.dark .bm-dd-option:hover,
+html[data-theme="dark"] .bm-dd-option:hover {
+  color: #829eff;
+  background: rgba(130, 158, 255, 0.12);
+}
+.bm-dd-option[aria-selected="true"] {
+  color: #4f6fed;
+  background: rgba(79, 111, 237, 0.12);
+  font-weight: 800;
+}
+:root.dark .bm-dd-option[aria-selected="true"],
+html[data-theme="dark"] .bm-dd-option[aria-selected="true"] {
+  color: #829eff;
+  background: rgba(130, 158, 255, 0.18);
+}
+.bm-dd-option .bm-dd-check {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #4f6fed;
+  opacity: 0;
+  flex-shrink: 0;
+}
+:root.dark .bm-dd-option .bm-dd-check,
+html[data-theme="dark"] .bm-dd-option .bm-dd-check {
+  color: #829eff;
+}
+.bm-dd-option[aria-selected="true"] .bm-dd-check {
+  opacity: 1;
+}
+.bumpmesh-host input.val,
+.bumpmesh-host input[type="number"].val {
+  flex: 0 0 60px !important;
+  text-align: right !important;
+}
+
+/* ── 11. Чекбоксы — soft-UI pill-toggle (как в генераторе коробок) ────
+   Визуально отображаем чекбокс как тумблер: inset-овал с кружком внутри,
+   слева — выключено (surface), справа — включено (accent). Клик по нему
+   работает так же как по нативному чекбоксу, BumpMesh JS ничего не знает
+   про наш скин. */
+.bumpmesh-host input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 44px !important;
+  height: 24px !important;
+  border-radius: 999px !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-soft-inset) !important;
+  cursor: pointer !important;
+  position: relative;
+  border: 0 !important;
+  flex-shrink: 0;
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  vertical-align: middle;
+  margin: 0 10px 0 0 !important;
+  padding: 0 !important;
+}
+.bumpmesh-host[data-theme="dark"] input[type="checkbox"] {
+  background: var(--surface) !important;
+}
+/* Кружок тумблера */
+.bumpmesh-host input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft-sm);
+  transition:
+    left 0.18s cubic-bezier(0.4, 0.1, 0.2, 1),
+    background 0.18s ease;
+}
+.bumpmesh-host input[type="checkbox"]:checked::before {
+  left: 23px; /* 44 - 18 - 3 = 23 */
+  background: var(--accent);
+}
+/* Focus-ring — доступность */
+.bumpmesh-host input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+}
+/* Чекбокс-лейбл рядом — flex для нормального выравнивания, с word-wrap
+   чтобы длинный текст не вылазил за границы колонки */
+.bumpmesh-host aside label:has(> input[type="checkbox"]),
+.bumpmesh-host .form-row label:has(> input[type="checkbox"]) {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--text);
+  margin: 8px 0 !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  line-height: 1.4;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.bumpmesh-host aside label:has(> input[type="checkbox"]) > input,
+.bumpmesh-host .form-row label:has(> input[type="checkbox"]) > input {
+  margin-top: 1px !important;
+}
+
+/* ── 12. Form-row layout ───────────────────────────────────────────── */
+.bumpmesh-host .form-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-bottom: 8px !important;
+}
+.bumpmesh-host .form-row > label,
+.bumpmesh-host .form-row .form-row-label {
+  font-size: 12px !important;
+  color: var(--text-muted) !important;
+  font-weight: 700 !important;
+  flex: 0 0 92px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ── 13. Сегментированные группы (Исключить/Только эти, Точка/Круг) ── */
+/* Контейнер */
+.bumpmesh-host .excl-seg,
+.bumpmesh-host .seg-group,
+.bumpmesh-host .mode-segment {
+  display: inline-flex !important;
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-soft-inset) !important;
+  border-radius: 14px !important;
+  padding: 4px !important;
+  gap: 4px;
+  width: 100%;
+}
+.bumpmesh-host[data-theme="dark"] .excl-seg,
+.bumpmesh-host[data-theme="dark"] .seg-group,
+.bumpmesh-host[data-theme="dark"] .mode-segment {
+  background: var(--surface) !important;
+}
+
+/* Кнопки внутри сегмента — без своей тени, без border, активная вдавленная */
+.bumpmesh-host .excl-seg-btn,
+.bumpmesh-host .excl-tool-btn,
+.bumpmesh-host .seg-group button,
+.bumpmesh-host .mode-segment button {
+  flex: 1 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  border: 0 !important;
+  color: var(--text-muted) !important;
+  padding: 6px 10px !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  transform: none !important;
+  /* Сбрасываем !first-child / !last-child из их CSS */
+}
+.bumpmesh-host .excl-seg-btn:first-child,
+.bumpmesh-host .excl-seg-btn:last-child {
+  border-radius: 10px !important;
+  border-left: 0 !important;
+}
+
+/* Hover внутри сегмента — без тени */
+.bumpmesh-host .excl-seg-btn:hover,
+.bumpmesh-host .excl-tool-btn:hover,
+.bumpmesh-host .seg-group button:hover,
+.bumpmesh-host .mode-segment button:hover {
+  color: var(--accent) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Активная — выделена «лифтом» (поднята), а контейнер вдавлен.
+   Это противоположность обычным кнопкам — потому что весь контейнер уже inset. */
+.bumpmesh-host .excl-seg-btn.active,
+.bumpmesh-host .excl-tool-btn.active,
+.bumpmesh-host .seg-group button.active,
+.bumpmesh-host .mode-segment button.active {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  color: var(--accent) !important;
+  transform: none !important;
+}
+.bumpmesh-host[data-theme="dark"] .excl-seg-btn.active,
+.bumpmesh-host[data-theme="dark"] .excl-tool-btn.active,
+.bumpmesh-host[data-theme="dark"] .seg-group button.active,
+.bumpmesh-host[data-theme="dark"] .mode-segment button.active {
+  background: var(--surface) !important;
+}
+
+/* Зелёная подсветка для Include Only — оставляем, но через box-shadow accent2 */
+.bumpmesh-host #excl-mode-include.active {
+  color: #26c3ad !important;
+}
+
+/* ── 14. Tooltip ⓘ — аккуратный значок-кружок + работающий hover-tooltip ── */
+/* Контейнер для абсолютно-позиционированного тултипа — даём родителю relative */
+.bumpmesh-host aside label[data-tip],
+.bumpmesh-host aside h3[data-tip],
+.bumpmesh-host button[data-tip] {
+  position: relative;
+  cursor: help;
+}
+
+/* Маленький кружок «?» рядом с текстом — заменяет некрасивый ⓘ из их UI
+   (мы стрипнули его из ru-переводов, рисуем сами тут). */
+.bumpmesh-host aside label[data-tip]::after,
+.bumpmesh-host aside h3[data-tip]::after {
+  content: "?";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  border-radius: 9999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-soft-sm);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.bumpmesh-host aside label[data-tip]:hover::after,
+.bumpmesh-host aside h3[data-tip]:hover::after {
+  color: var(--accent);
+}
+
+/* Сам pop-up теперь рендерится JS-порталом в <body> (см. TexturizerPage.tsx):
+   это нужно чтобы он не клипался `overflow-y:auto` на aside. */
+.bumpmesh-host aside label[data-tip],
+.bumpmesh-host aside h3[data-tip] {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0 !important;
+}
+
+/* ── 15. Текст и линки ─────────────────────────────────────────────── */
+.bumpmesh-host {
+  color: var(--text) !important;
+}
+.bumpmesh-host a {
+  color: var(--accent) !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bumpmesh-host a:hover {
+  text-decoration: underline;
+}
+.bumpmesh-host .active-map-name,
+.bumpmesh-host .controls-hint,
+.bumpmesh-host .mesh-info,
+.bumpmesh-host #mesh-info {
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+/* ── 16. Канвас ────────────────────────────────────────────────────── */
+.bumpmesh-host canvas {
+  border-radius: 0 !important;
+  outline: none !important;
+}
+
+/* ── 17. Текстурный grid — 6 колонок ───────────────────────────────── */
+.bumpmesh-host .texture-grid,
+.bumpmesh-host #texture-grid {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 6px !important;
+}
+
+/* ── 20. Мобильная адаптация (< 768px) ─────────────────────────────────
+   На мобиле BumpMesh-верстка схлопывается вертикально: сверху 3D-вьюпорт
+   на фиксированной высоте (≈52vh), под ним растекается sidebar без
+   внутреннего overflow — страница скроллится целиком. Сетка текстур
+   переключается на 4 колонки, тулбары начинают переноситься.
+   ============================================================ */
+@media (max-width: 768px) {
+  /* Отпускаем фиксированную высоту контейнера — пусть растёт по контенту */
+  .bumpmesh-host {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Header (Undo/Redo/Reset/Save/Load) — разрешаем перенос при нехватке места */
+  .bumpmesh-host > header {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+  .bumpmesh-host > header .header-actions {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    margin-left: 0 !important;
+  }
+
+  /* Main — колонка: вьюпорт сверху, sidebar снизу */
+  .bumpmesh-host > main {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* 3D-вьюпорт — фикс. высота 52vh, минимум 320px */
+  .bumpmesh-host #viewport-section {
+    flex: 0 0 auto !important;
+    height: 52vh !important;
+    min-height: 320px !important;
+    max-height: 600px !important;
+    width: 100% !important;
+  }
+  .bumpmesh-host .drop-zone {
+    flex: 1 1 auto !important;
+    min-height: 260px !important;
+  }
+
+  /* Sidebar — растекается на всю ширину, без внутреннего скролла */
+  .bumpmesh-host > main > aside {
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow-y: visible !important;
+    padding: 10px 12px !important;
+    border-left: 0 !important;
+    border-top: 1px solid var(--border) !important;
+    box-shadow: none !important;
+  }
+
+  /* Текстурный grid — 4 колонки на узких экранах */
+  .bumpmesh-host .texture-grid,
+  .bumpmesh-host #texture-grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  /* Верхние ряды кнопок «Загрузить модель / На грань / Повернуть» — wrap */
+  .bumpmesh-host aside section > div {
+    flex-wrap: wrap !important;
+  }
+
+  /* Ряды инпутов со слайдером + числом — переносить число под слайдер */
+  .bumpmesh-host aside .form-row,
+  .bumpmesh-host aside > section > div:has(> input[type="range"]) {
+    flex-wrap: wrap !important;
+  }
+  .bumpmesh-host aside input[type="range"] {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+  .bumpmesh-host aside input[type="number"] {
+    flex: 0 0 auto !important;
+    width: 80px !important;
+    margin-left: auto !important;
+  }
+
+  /* Bottom bar (tri count, wireframe, perspective) — тоже разрешаем перенос */
+  .bumpmesh-host .bottom-bar,
+  .bumpmesh-host #bottom-bar {
+    padding: 8px 10px !important;
+    gap: 10px !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 380px) {
+  /* На совсем узких экранах (iPhone SE в портретной) сжимаем сильнее */
+  .bumpmesh-host .texture-grid,
+  .bumpmesh-host #texture-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+  .bumpmesh-host #viewport-section {
+    height: 48vh !important;
+  }
+}
+
+/* ── 18. Mesh diagnostics ──────────────────────────────────────────── */
+.bumpmesh-host .mesh-diagnostics {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-soft-sm) !important;
+  border-radius: 14px !important;
+  border: 0 !important;
+  padding: 12px !important;
+}
+.bumpmesh-host[data-theme="dark"] .mesh-diagnostics {
+  background: var(--surface) !important;
+}
+
+/* ── 19. Wireframe / Perspective лейблы внизу — toggle-style ───────── */
+.bumpmesh-host .wireframe-toggle,
+.bumpmesh-host .perspective-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 11px !important;
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  cursor: pointer;
+}
